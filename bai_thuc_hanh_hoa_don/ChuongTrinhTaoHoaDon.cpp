@@ -70,6 +70,7 @@ class MatHang {
     int donGia;
     string dvt;
     public:
+        friend class HoaDon;
         MatHang ();
         void Nhap();
         void In();
@@ -117,6 +118,7 @@ class HoaDon {
             }
             return sum;
         };
+        void SX();
 };
 HoaDon::HoaDon(){
     soMH = 0;
@@ -146,6 +148,15 @@ void HoaDon::In() {
         a[i].In();
     }
     cout<<"Tong tien: "<<TongTien()<<endl;
+}
+void HoaDon::SX() {
+    for (int i = 0; i<soMH; i++) {
+        if (a[i].tenMatHang < a[0].tenMatHang) {
+            string temp = a[0].tenMatHang;
+            a[0].tenMatHang = a[i].tenMatHang;
+            a[i].tenMatHang = temp;
+        }
+    }
 }
 
 int main() {
