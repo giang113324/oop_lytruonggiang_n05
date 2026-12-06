@@ -74,6 +74,7 @@ int main() {
         int chon;
         cout<<"Nhap (1) la Nhan Vien, (2) la Can Bo: ";
         cin>>chon;
+        cin.ignore();
         switch (chon) {
             case 1:
                 a[i] = new NV();
